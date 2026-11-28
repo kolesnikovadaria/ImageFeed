@@ -35,6 +35,7 @@
 		430EF53F2FC3918200D1C832 /* ImageFeedTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ImageFeedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		430EF5492FC3918200D1C832 /* ImageFeedUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ImageFeedUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		434C95AC3063159500226933 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		43CA508230BB89F50027B797 /* ImageFeed.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = file; path = ImageFeed.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -100,6 +101,7 @@
 		430EF5202FC3918100D1C832 = {
 			isa = PBXGroup;
 			children = (
+				43CA508230BB89F50027B797 /* ImageFeed.xctestplan */,
 				430EF52B2FC3918100D1C832 /* ImageFeed */,
 				430EF5422FC3918200D1C832 /* ImageFeedTests */,
 				430EF54C2FC3918200D1C832 /* ImageFeedUITests */,
@@ -510,7 +512,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = X975WP43HU;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ru.yandex.practicum.ImageFeedTests.kolesnikovadi;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -532,7 +534,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = X975WP43HU;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = ru.yandex.practicum.ImageFeedTests.kolesnikovadi;
 				PRODUCT_NAME = "$(TARGET_NAME)";

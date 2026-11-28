@@ -11,9 +11,11 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         _ application: UIApplication,
         didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        ProgressHUD.animationType = .activityIndicator
-        ProgressHUD.colorHUD = .white
-        ProgressHUD.colorAnimation = .black
+        if ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil {
+            ProgressHUD.animationType = .activityIndicator
+            ProgressHUD.colorHUD = .white
+            ProgressHUD.colorAnimation = .black
+        }
         return true
     }
 

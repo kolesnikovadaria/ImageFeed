@@ -1,0 +1,87 @@
+{
+  "configurations" : [
+    {
+      "id" : "4793A3E7-FCC9-4C05-9EB6-8B036B624EA1",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:ImageFeed.xcodeproj",
+      "identifier" : "430EF5282FC3918100D1C832",
+      "name" : "ImageFeed"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "selectedTests" : [
+        "WebViewTests\/testAuthHelperAuthURL()",
+        "WebViewTests\/testCodeFromURL()",
+        "WebViewTests\/testPresenterCallsLoadRequest()",
+        "WebViewTests\/testProgressHiddenWhenOne()",
+        "WebViewTests\/testProgressVisibleWhenLessThenOne()",
+        "WebViewTests\/testViewControllerCallsViewDidLoad()"
+      ],
+      "target" : {
+        "containerPath" : "container:ImageFeed.xcodeproj",
+        "identifier" : "430EF53E2FC3918200D1C832",
+        "name" : "ImageFeedTests"
+      }
+    },
+    {
+      "enabled" : false,
+      "parallelizable" : true,
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "target" : {
+        "containerPath" : "container:ImageFeed.xcodeproj",
+        "identifier" : "430EF5482FC3918200D1C832",
+        "name" : "ImageFeedUITests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "target" : {
+        "containerPath" : "container:ImageFeed.xcodeproj",
+        "identifier" : "43CA4FFE30B714980027B797",
+        "name" : "Image FeedTests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "target" : {
+        "containerPath" : "container:ImageFeed.xcodeproj",
+        "identifier" : "43CA505C30B77B760027B797",
+        "name" : "WebViewPresenterSpy"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "selectedTags" : {
+        "includeXCTests" : true
+      },
+      "target" : {
+        "containerPath" : "container:ImageFeed.xcodeproj",
+        "identifier" : "43CA506B30B77BC30027B797",
+        "name" : "WebViewViewControllerSpy"
+      }
+    }
+  ],
+  "version" : 1
+}
