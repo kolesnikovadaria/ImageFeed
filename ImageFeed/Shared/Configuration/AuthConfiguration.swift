@@ -5,9 +5,8 @@ import Foundation
 enum Constants {
     static let accessKey = "BqFQEnyW8fgeMC9g96Sa22GaQvwmtl97qte4xLYUSXo"
     static let secretKey = "1TZmBIGzzEcIFbD0vOpF6Ttsh5QIJ5l4V5Jyxym14L4"
-    //static let redirectURI = "myapp://ImageFeedDK"
-    static let redirectURI = "myapp://unsplash-auth"
-    static let accessScope = "public+read_user+write_likes"
+    static let redirectURI = "myapp://ImageFeedDK"
+    static let accessScope = "public%20write_likes"
     static let defaultBaseURLString = "https://api.unsplash.com"
     static let unsplashAuthorizeURLString = "https://unsplash.com/oauth/authorize"
 }
@@ -23,6 +22,16 @@ struct AuthConfiguration {
     let accessScope: String
     let defaultBaseURLString: String
     let authURLString: String
+    
+    // MARK: - Initializers
+    init(accessKey: String, secretKey: String, redirectURI: String, accessScope: String, authURLString: String, defaultBaseURLString: String) {
+        self.accessKey = accessKey
+        self.secretKey = secretKey
+        self.redirectURI = redirectURI
+        self.accessScope = accessScope
+        self.defaultBaseURLString = defaultBaseURLString
+        self.authURLString = authURLString
+    }
 
     // MARK: - Static Properties
     static var standard: AuthConfiguration {
@@ -33,13 +42,5 @@ struct AuthConfiguration {
                                    authURLString: Constants.unsplashAuthorizeURLString,
                                    defaultBaseURLString: Constants.defaultBaseURLString)
       }
-    // MARK: - Initializers
-    init(accessKey: String, secretKey: String, redirectURI: String, accessScope: String, authURLString: String, defaultBaseURLString: String) {
-        self.accessKey = accessKey
-        self.secretKey = secretKey
-        self.redirectURI = redirectURI
-        self.accessScope = accessScope
-        self.defaultBaseURLString = defaultBaseURLString
-        self.authURLString = authURLString
-    }
+   
 }

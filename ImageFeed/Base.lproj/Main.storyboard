@@ -162,6 +162,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="04S-m2-Cfj"/>
                     <connections>
+                        <outlet property="backButton" destination="8hf-W8-QPx" id="aG0-SJ-Aok"/>
                         <outlet property="imageView" destination="Hgz-VT-Dgn" id="KxD-5l-h2n"/>
                         <outlet property="scrollView" destination="elR-D2-FAA" id="05Y-Wq-CAO"/>
                     </connections>
@@ -225,6 +226,7 @@
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="buA-s0-uE2">
                                 <rect key="frame" x="16" y="612" width="361" height="48"/>
                                 <color key="backgroundColor" name="YP White"/>
+                                <accessibility key="accessibilityConfiguration" identifier="Authenticate"/>
                                 <constraints>
                                     <constraint firstAttribute="height" constant="48" id="PgF-nd-aa6"/>
                                 </constraints>
@@ -313,7 +315,7 @@
                             <constraint firstAttribute="trailing" secondItem="EeF-yi-YdK" secondAttribute="trailing" id="x6Q-mV-rx7"/>
                         </constraints>
                     </view>
-                    <navigationItem key="navigationItem" id="rQ1-eM-srw"/>
+                    <navigationItem key="navigationItem" customizationIdentifier="" id="rQ1-eM-srw"/>
                     <connections>
                         <outlet property="progressView" destination="Sh1-bx-7bx" id="EEd-0z-X1D"/>
                         <outlet property="webView" destination="EeF-yi-YdK" id="9Ey-t5-eQ5"/>

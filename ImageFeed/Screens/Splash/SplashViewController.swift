@@ -52,8 +52,8 @@ final class SplashViewController: UIViewController {
     }
    // MARK: - Routing / Navigation
     private func checkAuthStatus() {
-        if storage.token != nil {
-            switchToTabBarController ()
+            if let token = storage.token {
+                fetchProfile(token: token)
         } else {
             presentAuthViewController()
         }

@@ -40,21 +40,31 @@ final class AuthHelper: AuthHelperProtocol {
     }
     
     func code(from url: URL) -> String? {
-        guard
-            let urlComponents = URLComponents(string: url.absoluteString),
-            let items = urlComponents.queryItems,
-            let codeItem = items.first(where: { $0.name == "code" })
-        else {
-            return nil
+        if let urlComponents = URLComponents(string: url.absoluteString),
+           let items = urlComponents.queryItems,
+           let codeItem = items.first(where: { $0.name == "code" }) {
+            return codeItem.value
         }
-        
-        let isCustomRedirect = (url.scheme?.lowercased() == "myapp" && url.host?.lowercased() == "imagefeeddk")
-        let isNativeRedirect = (urlComponents.path == "/oauth/authorize/native")
-        
-        guard isCustomRedirect || isNativeRedirect else {
-            return nil
-        }
-        
-        return codeItem.value
+        return nil
     }
 }
+  
+//    func code(from url: URL) -> String? {
+//        guard
+//            let urlComponents = URLComponents(string: url.absoluteString),
+//            let items = urlComponents.queryItems,
+//            let codeItem = items.first(where: { $0.name == "code" })
+//        else {
+//            return nil
+//        }
+//        
+//        let isCustomRedirect = (url.scheme?.lowercased() == "myapp" && url.host?.lowercased() == "ImageFeedDK")
+//        let isNativeRedirect = (urlComponents.path == "/oauth/authorize/native")
+//        
+//        guard isCustomRedirect || isNativeRedirect else {
+//            return nil
+//        }
+//        
+//        return codeItem.value
+//    }
+// }

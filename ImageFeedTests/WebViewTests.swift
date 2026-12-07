@@ -1,6 +1,7 @@
-@testable import ImageFeed
 import XCTest
 import Foundation
+
+@testable import ImageFeed
 
 // MARK: - Test Doubles (Spies)
 
@@ -33,9 +34,9 @@ final class WebViewViewControllerSpy: WebViewViewControllerProtocol {
 
 // MARK: - WebViewTests
 
-@MainActor
 final class WebViewTests: XCTestCase {
     
+    @MainActor
     func testViewControllerCallsViewDidLoad() {
         // given
         let storyboard = UIStoryboard(name: "Main", bundle: nil)
@@ -98,26 +99,26 @@ final class WebViewTests: XCTestCase {
         let authHelper = AuthHelper(configuration: configuration)
         
         // when
-        guard let url = authHelper.authURL() else {
+        guard let url = authHelper.authURL(),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              let queryItems = components.queryItems else {
             XCTFail("URL is nil")
             return
         }
-        let urlString = url.absoluteString
         
         // then
-        XCTAssertTrue(urlString.contains(configuration.authURLString))
-        XCTAssertTrue(urlString.contains(configuration.accessKey))
-        XCTAssertTrue(urlString.contains(configuration.redirectURI))
-        XCTAssertTrue(urlString.contains("code"))
-        XCTAssertTrue(urlString.contains(configuration.accessScope))
+        XCTAssertTrue(url.absoluteString.hasPrefix(configuration.authURLString))
+        XCTAssertTrue(queryItems.contains(URLQueryItem(name: "client_id", value: configuration.accessKey)))
+        XCTAssertTrue(queryItems.contains(URLQueryItem(name: "redirect_uri", value: configuration.redirectURI)))
+        XCTAssertTrue(queryItems.contains(URLQueryItem(name: "response_type", value: "code")))
+        XCTAssertTrue(queryItems.contains(URLQueryItem(name: "scope", value: configuration.accessScope)))
     }
     
     func testCodeFromURL() {
         // given
-        guard let url = URL(string: "https://unsplash.com") else {
-            XCTFail("Invalid URL")
-            return
-        }
+        var urlComponents = URLComponents(string: "https://unsplash.com")!
+        urlComponents.queryItems = [URLQueryItem(name: "code", value: "test code")]
+        let url = urlComponents.url!
         let authHelper = AuthHelper()
         
         // when
@@ -127,6 +128,3 @@ final class WebViewTests: XCTestCase {
         XCTAssertEqual(code, "test code")
     }
 }
-
-
-
