@@ -1,4 +1,3 @@
-import Foundation
 import UIKit
 
 // MARK: - ImagesListViewControllerProtocol
@@ -7,6 +6,8 @@ protocol ImagesListViewControllerProtocol: AnyObject {
     var presenter: ImagesListPresenterProtocol? { get set }
     func updateTableViewAnimated(oldCount: Int, newCount: Int)
     func showLikeErrorAlert()
+    func showLoadingHUD()
+    func hideLoadingHUD()
 }
 
 // MARK: - ImagesListPresenterProtocol
@@ -15,7 +16,6 @@ protocol ImagesListPresenterProtocol: AnyObject {
     var view: ImagesListViewControllerProtocol? { get set }
     var photosCount: Int { get }
     func viewDidLoad()
-    func viewWillAppear()
     func photo(at index: Int) -> Photo
     func formattedDate(for photo: Photo) -> String
     func willDisplayRow(at indexPath: IndexPath)
@@ -60,11 +60,9 @@ final class ImagesListPresenter: ImagesListPresenterProtocol {
             }
         }
         
-        imagesListService.fetchPhotosNextPage()
-    }
-    
-    func viewWillAppear() {
-        if photos.isEmpty {
+        if !imagesListService.photos.isEmpty {
+            didUpdatePhotos()
+        } else {
             imagesListService.fetchPhotosNextPage()
         }
     }
@@ -87,10 +85,10 @@ final class ImagesListPresenter: ImagesListPresenterProtocol {
     func didTapLike(at indexPath: IndexPath, completion: @escaping (Bool) -> Void) {
         let photo = photos[indexPath.row]
         
-        UIBlockingProgressHUD.show()
+        view?.showLoadingHUD()
         imagesListService.changeLike(photoId: photo.id, isLike: !photo.isLiked) { [weak self] result in
             guard let self = self else { return }
-            UIBlockingProgressHUD.dismiss()
+            self.view?.hideLoadingHUD()
             
             switch result {
             case .success:
@@ -113,4 +111,3 @@ final class ImagesListPresenter: ImagesListPresenterProtocol {
         }
     }
 }
-

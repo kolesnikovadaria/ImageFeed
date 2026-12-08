@@ -5,10 +5,11 @@ class ImageFeedUITests: XCTestCase {
     
     override func setUpWithError() throws {
         continueAfterFailure = false
+        app.launchArguments = ["UITest"]
     }
     
     func testAuth() throws {
-        app.launchArguments = ["resetAuth"]
+        app.launchArguments = ["UITest", "resetAuth"]
         app.launch()
         
         let authButton = app.buttons["Authenticate"]
@@ -18,7 +19,6 @@ class ImageFeedUITests: XCTestCase {
         let webView = app.webViews["UnsplashWebView"]
         XCTAssertTrue(webView.waitForExistence(timeout: 10))
         
-        // Закрываем баннер «We Care About Your Privacy», если он появился
         let acceptButton = webView.buttons["I Accept"]
         if acceptButton.waitForExistence(timeout: 3) {
             acceptButton.tap()
@@ -29,15 +29,34 @@ class ImageFeedUITests: XCTestCase {
         
         loginTextField.tap()
         sleep(1)
-        app.typeText("dasha.tal@yandex.ru")
+        app.typeText("ЛОГИН")
         
         
-        app.typeText("\t")
+        let doneButton = app.toolbars.buttons["Done"]
+        if doneButton.exists {
+            doneButton.tap()
+        }
+        
+        UIPasteboard.general.string = "ПАРОЛЬ"
+
+        let passwordTextField = webView.descendants(matching: .secureTextField).element
+        XCTAssertTrue(passwordTextField.waitForExistence(timeout: 10))
+        passwordTextField.tap()
         sleep(1)
+        passwordTextField.doubleTap()
+
+        let pasteButton = app.menuItems["Paste"].exists ? app.menuItems["Paste"] : app.menuItems["Вставить"]
+        XCTAssertTrue(pasteButton.waitForExistence(timeout: 5))
+        pasteButton.tap()
+
         
-        app.typeText("kUjxa6-ranmov-syrkic")
-        app.typeText("\n")
-        
+        if doneButton.exists {
+            doneButton.tap()
+        }
+
+        let loginButton = webView.buttons["Login"]
+        XCTAssertTrue(loginButton.waitForExistence(timeout: 5))
+        loginButton.tap()
         
         let continueButton = webView.buttons.matching(
             NSPredicate(format: "label CONTAINS[c] 'Войти как' OR label CONTAINS[c] 'Continue as'")
@@ -52,20 +71,34 @@ class ImageFeedUITests: XCTestCase {
     }
     
     func testFeed() throws {
-        
         app.launch()
         
         let tablesQuery = app.tables
         
         let cell = tablesQuery.children(matching: .cell).element(boundBy: 0)
+        XCTAssertTrue(cell.waitForExistence(timeout: 10))
         cell.swipeUp()
         
         sleep(2)
         
         let cellToLike = tablesQuery.children(matching: .cell).element(boundBy: 1)
         
-        cellToLike.buttons["like button off"].tap()
-        cellToLike.buttons["like button on"].tap()
+        let likeOffButton = cellToLike.buttons["like button off"]
+        let likeOnButton = cellToLike.buttons["like button on"]
+        
+        if likeOffButton.exists {
+             likeOffButton.tap()
+             XCTAssertTrue(likeOnButton.waitForExistence(timeout: 10))
+             sleep(2)
+             likeOnButton.tap()
+             XCTAssertTrue(likeOffButton.waitForExistence(timeout: 10))
+         } else {
+             likeOnButton.tap()
+             XCTAssertTrue(likeOffButton.waitForExistence(timeout: 10))
+             sleep(2)
+             likeOffButton.tap()
+             XCTAssertTrue(likeOnButton.waitForExistence(timeout: 10))
+         }
         
         sleep(2)
         
@@ -82,19 +115,23 @@ class ImageFeedUITests: XCTestCase {
         let navBackButtonWhiteButton = app.buttons["nav back button white"]
         navBackButtonWhiteButton.tap()
     }
+
     
     func testProfile() throws {
         
         app.launch()
         
-        sleep(3)
-        app.tabBars.buttons.element(boundBy: 1).tap()
+        let profileTabButton = app.tabBars.buttons.element(boundBy: 1)
+        XCTAssertTrue(profileTabButton.waitForExistence(timeout: 15))
+        profileTabButton.tap()
         
-        XCTAssertTrue(app.staticTexts["Daria Kolesnikova"].exists)
+        XCTAssertTrue(app.staticTexts["Daria Kolesnikova"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["@talyanovadaria"].exists)
         
         app.buttons["logout button"].tap()
         
-        app.alerts["Пока, пока!"].scrollViews.otherElements.buttons["Да"].tap()
+        let logoutAlert = app.alerts["Пока, пока!"]
+        XCTAssertTrue(logoutAlert.waitForExistence(timeout: 5))
+        logoutAlert.scrollViews.otherElements.buttons["Да"].tap()
     }
 }

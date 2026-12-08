@@ -13,11 +13,6 @@ final class ImagesListViewController: UIViewController & ImagesListViewControlle
     @IBOutlet private var tableView: UITableView!
     
     // MARK: - Lifecycle
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        presenter?.viewWillAppear()
-    }
-    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -69,6 +64,14 @@ final class ImagesListViewController: UIViewController & ImagesListViewControlle
         alert.addAction(UIAlertAction(title: "Ок", style: .default))
         present(alert, animated: true)
     }
+
+func showLoadingHUD() {
+    UIBlockingProgressHUD.show()
+}
+
+func hideLoadingHUD() {
+    UIBlockingProgressHUD.dismiss()
+}
 }
 
 // MARK: - UITableViewDelegate
@@ -109,9 +112,7 @@ extension ImagesListViewController {
         }
         
         cell.dateLabel.text = presenter.formattedDate(for: photo)
-        
-        let likeImage = photo.isLiked ? UIImage(named: "like_button_on") : UIImage(named: "like_button_off")
-        cell.likeButton.setImage(likeImage, for: .normal)
+        cell.setIsLiked(photo.isLiked)
     }
 }
 

@@ -26,10 +26,6 @@ final class ImagesListPresenterSpy: ImagesListPresenterProtocol {
         viewDidLoadCalled = true
     }
     
-    func viewWillAppear() {
-        viewWillAppearCalled = true
-    }
-    
     func photo(at index: Int) -> Photo {
         return stubPhoto
     }
@@ -53,6 +49,9 @@ final class ImagesListViewControllerSpy: ImagesListViewControllerProtocol {
     var presenter: ImagesListPresenterProtocol?
     var updateTableViewAnimatedCalled = false
     var showLikeErrorAlertCalled = false
+    var showLoadingHUDCalled = false
+     var hideLoadingHUDCalled = false
+    
     
     func updateTableViewAnimated(oldCount: Int, newCount: Int) {
         updateTableViewAnimatedCalled = true
@@ -60,6 +59,13 @@ final class ImagesListViewControllerSpy: ImagesListViewControllerProtocol {
     
     func showLikeErrorAlert() {
         showLikeErrorAlertCalled = true
+    }
+    func showLoadingHUD() {
+        showLoadingHUDCalled = true
+    }
+    
+    func hideLoadingHUD() {
+        hideLoadingHUDCalled = true
     }
 }
 

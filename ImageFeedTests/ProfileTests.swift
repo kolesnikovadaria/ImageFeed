@@ -98,7 +98,6 @@ final class ProfileTests: XCTestCase {
         )
         
         // then
-        // Если avatarURL в сервисе уже задан, метод будет вызван
         if ProfileImageService.shared.avatarURL != nil {
             XCTAssertTrue(viewController.updateAvatarCalled)
         }
