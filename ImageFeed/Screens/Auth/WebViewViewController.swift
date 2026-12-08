@@ -2,9 +2,12 @@ import UIKit
 import WebKit
 import OSLog
 
-// MARK: - Constants
-enum WebViewConstants {
-    static let unsplashAuthorizeURLString = "https://unsplash.com/oauth/authorize"
+// MARK: - WebViewViewControllerProtocol
+public protocol WebViewViewControllerProtocol: AnyObject {
+    var presenter: WebViewPresenterProtocol? { get set }
+    func load(request: URLRequest)
+    func setProgressValue(_ newValue: Float)
+    func setProgressHidden(_ isHidden: Bool)
 }
 
 // MARK: - WebViewViewControllerDelegate
@@ -14,7 +17,7 @@ protocol WebViewViewControllerDelegate: AnyObject {
 }
 
 // MARK: - WebViewViewController
-final class WebViewViewController: UIViewController {
+final class WebViewViewController: UIViewController & WebViewViewControllerProtocol{
     
     // MARK: - IBOutlets
     @IBOutlet private var progressView: UIProgressView!
@@ -23,6 +26,7 @@ final class WebViewViewController: UIViewController {
     
     // MARK: - Properties
     weak var delegate: WebViewViewControllerDelegate?
+    var presenter: WebViewPresenterProtocol?
     private var estimatedProgressObservation: NSKeyValueObservation?
     private let logger = Logger(category: "WebViewViewController")
     
@@ -30,8 +34,9 @@ final class WebViewViewController: UIViewController {
     // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
-        loadAuthView()
+        webView.accessibilityIdentifier = "UnsplashWebView"
         webView.navigationDelegate = self
+        presenter?.viewDidLoad()
     }
     
     override func viewDidAppear(_ animated: Bool) {
@@ -41,65 +46,43 @@ final class WebViewViewController: UIViewController {
              options: [],
              changeHandler: { [weak self] _, _ in
                  guard let self = self else { return }
-                 self.updateProgress()
+                 self.presenter?.didUpdateProgressValue(self.webView.estimatedProgress)
              })
-        updateProgress()
     }
-    
-    // MARK: - Private Methods
-    private func loadAuthView() {
-        guard var urlComponents = URLComponents(string: WebViewConstants.unsplashAuthorizeURLString) else {
-            return
-        }
-        
-        urlComponents.queryItems = [
-            URLQueryItem(name: "client_id", value: Constants.accessKey),
-            URLQueryItem(name: "redirect_uri", value: Constants.redirectURI),
-            URLQueryItem(name: "response_type", value: "code"),
-            URLQueryItem(name: "scope", value: Constants.accessScope)
-        ]
-        
-        guard let url = urlComponents.url else {
-            return
-        }
-        
-        let request = URLRequest(url: url)
+    // MARK: - Public Methods
+    func load(request: URLRequest) {
         webView.load(request)
-        updateProgress()
     }
     
-    private func updateProgress() {
-        progressView.progress = Float(webView.estimatedProgress)
-        progressView.isHidden = fabs(webView.estimatedProgress - 1.0) <= 0.0001
+    func setProgressValue(_ newValue: Float) {
+        progressView.progress = newValue
+    }
+    
+    func setProgressHidden(_ isHidden: Bool) {
+        progressView.isHidden = isHidden
     }
 }
-
-// MARK: - WKNavigationDelegate
-extension WebViewViewController: WKNavigationDelegate {
     
-    func webView(
-        _ webView: WKWebView,
-        decidePolicyFor navigationAction: WKNavigationAction,
-        decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
-    ) {
-        if let url = navigationAction.request.url {
-            if url.scheme == "myapp" && url.host == "ImageFeedDK" {
-                if let code = code(from: url) {
-                    delegate?.webViewViewController(self, didAuthenticateWithCode: code)
-                } else {
-                    logger.error("[WebViewViewController.webView]: AuthError — Code not found in redirect URL parameters")
+    // MARK: - WKNavigationDelegate
+    extension WebViewViewController: WKNavigationDelegate {
+        
+        func webView(
+            _ webView: WKWebView,
+            decidePolicyFor navigationAction: WKNavigationAction,
+            decisionHandler: @escaping (WKNavigationActionPolicy) -> Void
+        ) {
+            if let url = navigationAction.request.url {
+                print("WEBVIEW URL:", url.absoluteString)
+                if url.scheme?.lowercased() == "myapp" && url.host?.lowercased() == "imagefeeddk" {
+                    if let code = presenter?.code(from: url) {
+                        delegate?.webViewViewController(self, didAuthenticateWithCode: code)
+                    } else {
+                        logger.error("[WebViewViewController.webView]: AuthError — Code not found in redirect URL parameters")
+                    }
+                    decisionHandler(.cancel)
+                    return
                 }
-                decisionHandler(.cancel)
-                return
             }
+            decisionHandler(.allow)
         }
-        decisionHandler(.allow)
     }
-    
-    private func code(from url: URL) -> String? {
-        guard let urlComponents = URLComponents(string: url.absoluteString),
-              let items = urlComponents.queryItems else { return nil }
-        return items.first(where: { $0.name == "code" })?.value
-    }
-}
-

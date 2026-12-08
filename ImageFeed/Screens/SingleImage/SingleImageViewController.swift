@@ -9,12 +9,14 @@ final class SingleImageViewController: UIViewController {
     // MARK: - IBOutlets
     @IBOutlet private var imageView: UIImageView!
     @IBOutlet private var scrollView: UIScrollView!
+    @IBOutlet private var backButton: UIButton!
     
     // MARK: - Lifecycle
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        backButton.accessibilityIdentifier = "nav back button white"
         configureScrollView()
         loadImage()
     }
